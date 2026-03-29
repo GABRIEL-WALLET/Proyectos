@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Chavez — Video Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-box">
+    <div class="loader-logo">GC</div>
+    <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+    <p class="loader-label">Crafting viral content<span class="loader-dots">...</span></p>
+  </div>
+  <div class="loader-bg-glow"></div>
+</div>
+
+<!-- CURSOR -->
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">GC<span class="logo-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="#home"    class="nav-link active" data-nav>Inicio</a>
+      <a href="#content" class="nav-link" data-nav>Contenido</a>
+      <a href="#motion"  class="nav-link" data-nav>Motion</a>
+      <a href="#pricing" class="nav-link" data-nav>Precios</a>
+      <a href="#contact" class="nav-link nav-link--cta" data-nav>Contacto</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mob-drawer" id="mobDrawer">
+  <div class="mob-drawer-inner">
+    <a href="#home"    class="mob-link">Inicio</a>
+    <a href="#content" class="mob-link">Contenido</a>
+    <a href="#motion"  class="mob-link">Motion</a>
+    <a href="#pricing" class="mob-link">Precios</a>
+    <a href="#contact" class="mob-link">Contacto</a>
+  </div>
+</div>
+
+<main id="main-wrap">
+
+  <!-- HOME -->
+  <section id="home" class="sec sec--home">
+    <div class="home-ambient" aria-hidden="true">
+      <div class="amb-orb amb-orb--a"></div>
+      <div class="amb-orb amb-orb--b"></div>
+      <div class="amb-orb amb-orb--c"></div>
+      <div class="amb-grid"></div>
+      <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="home-inner">
+      <div class="hero-eyebrow" id="heroEyebrow">
+        <span class="ey-line"></span>
+        <span class="ey-text">Available for new projects</span>
+        <span class="ey-dot"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="ht-line" id="htLine1">Gabriel</span>
+        <span class="ht-line ht-line--accent" id="htLine2">Chavez</span>
+      </h1>
+      <p class="hero-role" id="heroRole">Video Editor &amp; Motion Graphics Specialist</p>
+      <p class="hero-desc" id="heroDesc">
+        Transformo ideas en contenido viral con retención máxima.<br />
+        TikTok · Reels · YouTube Shorts · Motion que vende.
+      </p>
+      <div class="hero-tags" id="heroTags">
+        <span class="htag">🎬 Edición Viral</span>
+        <span class="htag">⚡ Motion Graphics</span>
+        <span class="htag">📈 Retención &amp; Crecimiento</span>
+      </div>
+      <div class="hero-cta" id="heroCta">
+        <a href="#content" class="btn btn--neon">Ver Trabajos</a>
+        <a href="#pricing" class="btn btn--ghost">Ver Precios</a>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="hstat">
+          <span class="hstat-num">50+</span>
+          <span class="hstat-lbl">Clientes</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num">10K+</span>
+          <span class="hstat-lbl">Views promedio</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num">3 años</span>
+          <span class="hstat-lbl">Experiencia</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <div class="sh-track"><div class="sh-bar"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section id="content" class="sec sec--content">
+    <div class="sec-inner">
+      <div class="sec-hd">
+        <span class="sec-tag" data-reveal>Portfolio</span>
+        <h2 class="sec-title" data-reveal>Contenido <em>Viral</em></h2>
+        <p class="sec-sub" data-reveal>Videos que generan retención, engagement y crecimiento real.</p>
+      </div>
+
+      <!-- Video destacado -->
+      <div class="feat-wrap" data-reveal>
+        <div class="feat-eyebrow"><span class="feat-pulse"></span> Video Destacado</div>
+        <div class="vid-card vid-card--feat" data-vc>
+          <video class="vid-el" src="videos/esqueleto.mp4" playsinline loop autoplay data-vid preload="auto" webkit-playsinline x-webkit-airplay="allow"></video>
+          <div class="vid-overlay">
+            <div class="vid-badge">🔥 +10K Views · Video Viral</div>
+            <p class="vid-cap">Edición con subtítulos de alta retención</p>
+          </div>
+          <button class="mute-btn" data-mute aria-label="Toggle mute">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <div class="vid-glow"></div>
+        </div>
+      </div>
+
+      <!-- Grid videos -->
+      <span class="sec-tag" style="margin-bottom:24px;display:inline-flex" data-reveal>Más Trabajos</span>
+      <div class="vid-grid" id="contentGrid">
+
+        <div class="vid-card" data-vc data-reveal>
+          <video class="vid-el" src="videos/motivacional1.mp4" playsinline loop autoplay data-vid preload="auto" webkit-playsinline x-webkit-airplay="allow"></video>
+          <div class="vid-overlay"></div>
+          <button class="mute-btn" data-mute aria-label="Toggle mute">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <div class="vid-glow"></div>
+        </div>
+
+        <div class="vid-card" data-vc data-reveal>
+          <video class="vid-el" src="videos/motivacional2.mp4" playsinline loop autoplay data-vid preload="auto" webkit-playsinline x-webkit-airplay="allow"></video>
+          <div class="vid-overlay"></div>
+          <button class="mute-btn" data-mute aria-label="Toggle mute">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <div class="vid-glow"></div>
+        </div>
+
+        <div class="vid-card" data-vc data-reveal>
+          <video class="vid-el" src="videos/subtitulo1.mp4" playsinline loop autoplay data-vid preload="auto" webkit-playsinline x-webkit-airplay="allow"></video>
+          <div class="vid-overlay"></div>
+          <button class="mute-btn" data-mute aria-label="Toggle mute">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <div class="vid-glow"></div>
+        </div>
+
+        <div class="vid-card" data-vc data-reveal>
+          <video class="vid-el" src="videos/subtitulo2.mp4" playsinline loop autoplay data-vid preload="auto" webkit-playsinline x-webkit-airplay="allow"></video>
+          <div class="vid-overlay"></div>
+          <button class="mute-btn" data-mute aria-label="Toggle mute">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <div class="vid-glow"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section id="motion" class="sec sec--motion">
+    <div class="sec-inner">
+      <div class="sec-hd">
+        <span class="sec-tag" data-reveal>Especialidad</span>
+        <h2 class="sec-title" data-reveal>Motion <em>Graphics</em></h2>
+        <p class="sec-sub" data-reveal>Animaciones de alto impacto para marcas que quieren destacar.</p>
+      </div>
+      <div class="vid-grid vid-grid--wide">
+        <div class="vid-card vid-card--wide" data-vc data-reveal>
+          <video class="vid-el" src="videos/motion1.mp4" playsinline loop autoplay data-vid preload="auto" webkit-playsinline x-webkit-airplay="allow"></video>
+          <div class="vid-overlay"><span class="motion-pill">Motion</span></div>
+          <button class="mute-btn" data-mute aria-label="Toggle mute">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <div class="vid-glow"></div>
+        </div>
+        <div class="vid-card vid-card--wide" data-vc data-reveal>
+          <video class="vid-el" src="videos/motion2.mp4" playsinline loop autoplay data-vid preload="auto" webkit-playsinline x-webkit-airplay="allow"></video>
+          <div class="vid-overlay"><span class="motion-pill">Motion</span></div>
+          <button class="mute-btn" data-mute aria-label="Toggle mute">
+            <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <div class="vid-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="sec sec--pricing">
+    <div class="sec-inner">
+      <div class="sec-hd">
+        <span class="sec-tag" data-reveal>Inversión</span>
+        <h2 class="sec-title" data-reveal>Planes &amp; <em>Precios</em></h2>
+        <p class="sec-sub" data-reveal>Sin contratos, sin complicaciones. Solo resultados.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card" data-reveal>
+          <div class="price-icon">🎬</div>
+          <h3 class="price-name">Básico</h3>
+          <div class="price-row"><span class="price-amt">$60</span><span class="price-per">/mes</span></div>
+          <ul class="price-feats">
+            <li>5–7 videos por semana</li>
+            <li>Subtítulos estilo viral</li>
+            <li>Música + efectos de sonido</li>
+            <li>Entrega en 24h</li>
+            <li>1 revisión por video</li>
+          </ul>
+          <a href="https://www.paypal.com/ncp/payment/RTMQPQLENB8US" target="_blank" rel="noopener" class="price-btn price-btn--cyan">Comenzar →</a>
+        </div>
+        <div class="price-card price-card--pop" data-reveal>
+          <div class="pop-badge">⭐ Más Popular</div>
+          <div class="price-icon">🚀</div>
+          <h3 class="price-name">Pro</h3>
+          <div class="price-row"><span class="price-amt">$90</span><span class="price-per">/mes</span></div>
+          <ul class="price-feats">
+            <li>8–12 videos por semana</li>
+            <li>Motion graphics incluido</li>
+            <li>Estrategia de retención</li>
+            <li>Entrega prioritaria</li>
+            <li>Revisiones ilimitadas</li>
+            <li>Soporte directo WhatsApp</li>
+          </ul>
+          <a href="https://www.paypal.com/ncp/payment/T3YCLCUGGPUFU" target="_blank" rel="noopener" class="price-btn price-btn--gold">Elegir Pro →</a>
+        </div>
+        <div class="price-card price-card--motion" data-reveal>
+          <div class="price-icon">⚡</div>
+          <h3 class="price-name">Motion Graphics</h3>
+          <div class="price-row"><span class="price-amt">$25</span><span class="price-per">/video</span></div>
+          <ul class="price-feats">
+            <li>Animaciones personalizadas</li>
+            <li>Intro / Outro profesional</li>
+            <li>Lower thirds &amp; títulos</li>
+            <li>Efectos de transición</li>
+            <li>Archivos originales incluidos</li>
+          </ul>
+          <a href="https://www.paypal.com/ncp/payment/CUHLG885PY8MY" target="_blank" rel="noopener" class="price-btn price-btn--violet">Comprar →</a>
+        </div>
+      </div>
+      <p class="secure-note" data-reveal>🔒 Pago 100% seguro a través de <strong>PayPal</strong> · Garantía de satisfacción</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="sec sec--contact">
+    <div class="sec-inner">
+      <div class="sec-hd">
+        <span class="sec-tag" data-reveal>Hablemos</span>
+        <h2 class="sec-title" data-reveal>¿Listo para <em>crecer</em>?</h2>
+        <p class="sec-sub" data-reveal>Escríbeme hoy y empecemos a crear contenido que realmente convierte.<br />Respondo en menos de 24 horas.</p>
+      </div>
+      <div class="contact-row" data-reveal>
+        <a href="https://wa.me/18294368824" target="_blank" rel="noopener" class="contact-card contact-card--wa">
+          <div class="cc-icon">📱</div>
+          <div class="cc-body"><span class="cc-label">WhatsApp</span><span class="cc-val">+1 (829) 436-8824</span></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a href="mailto:greirychavez@gmail.com" class="contact-card contact-card--em">
+          <div class="cc-icon">📧</div>
+          <div class="cc-body"><span class="cc-label">Email</span><span class="cc-val">greirychavez@gmail.com</span></div>
+          <span class="cc-arrow">→</span>
+        </a>
+      </div>
+      <footer class="site-footer" data-reveal>
+        <p>© 2025 Gabriel Chavez · Video Editor &amp; Motion Graphics</p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
